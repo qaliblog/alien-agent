@@ -13,8 +13,8 @@ import unittest
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 from unittest.mock import patch, MagicMock
 
-from cursor_agent_tools.permissions import PermissionOptions, PermissionRequest, PermissionStatus
-from cursor_agent_tools.factory import create_agent
+from alien_agent.permissions import PermissionOptions, PermissionRequest, PermissionStatus
+from alien_agent.factory import create_agent
 
 # Test directory for file operations
 TEST_DIR = "./test_permission_dir"

@@ -62,7 +62,7 @@ def main():
     parser = argparse.ArgumentParser(description='Fix whitespace issues in Python files')
     parser.add_argument('--dir', type=str, nargs='+',
                         default=[
-                            '/Users/femi/Documents/civai/cursor-agent/cursor_agent_tools',
+                            '/Users/femi/Documents/civai/cursor-agent/alien_agent',
                             '/Users/femi/Documents/civai/cursor-agent/tests'
                         ],
                         help='Root directories to search for Python files')

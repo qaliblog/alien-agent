@@ -8,12 +8,13 @@ with consistent configuration.
 import os
 from typing import Optional, Callable, Any
 
-from cursor_agent_tools.base import BaseAgent
-from cursor_agent_tools.claude_agent import ClaudeAgent
-from cursor_agent_tools.logger import get_logger
-from cursor_agent_tools.openai_agent import OpenAIAgent
-from cursor_agent_tools.ollama_agent import OllamaAgent
-from cursor_agent_tools.permissions import PermissionOptions, PermissionRequest, PermissionStatus
+from .base import BaseAgent
+from .claude_agent import ClaudeAgent
+from .logger import get_logger
+from .openai_agent import OpenAIAgent
+from .ollama_agent import OllamaAgent
+from .gaptea_agent import GapteaAgent
+from .permissions import PermissionOptions, PermissionRequest, PermissionStatus
 
 # Initialize logger
 logger = get_logger(__name__)
@@ -51,6 +52,13 @@ MODEL_MAPPING = {
         "phi4",
         "qwen2.5",
         "qwen2.5-coder"
+    ],
+    "gaptea": [
+        "gaptea",
+        "chatgpt",
+        "gpt-3.5-turbo",  # Gaptea provides ChatGPT which is compatible with these models
+        "gpt-4",
+        "gpt-4-turbo"
     ]
 }
 
@@ -159,6 +167,34 @@ def create_agent(
         return ClaudeAgent(
             model=model,
             api_key=api_key,
+            temperature=temperature,
+            timeout=timeout,
+            permission_callback=permission_callback,
+            permission_options=permissions,
+            default_tool_timeout=default_tool_timeout,
+            **kwargs
+        )
+
+    # Handle Gaptea/ChatGPT models
+    elif any(name in model for name in ["gaptea", "chatgpt"]):
+        logger.debug("Detected Gaptea/ChatGPT model")
+        # Use environment variable if no API key is provided
+        if api_key is None:
+            api_key = os.getenv("GAPTEA_API_KEY")
+            if not api_key:
+                logger.error("Gaptea API key not provided and not found in environment")
+                raise ValueError("Gaptea API key not provided and not found in environment")
+            else:
+                logger.debug("Using Gaptea API key from environment")
+
+        # Get base URL from kwargs or environment
+        base_url = kwargs.get("base_url") or os.getenv("GAPTEA_BASE_URL") or "http://localhost:1201"
+
+        logger.info(f"Creating GapteaAgent with model {model} at {base_url}")
+        return GapteaAgent(
+            model=model,
+            api_key=api_key,
+            base_url=base_url,
             temperature=temperature,
             timeout=timeout,
             permission_callback=permission_callback,

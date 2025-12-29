@@ -1,14 +1,14 @@
 """
-Compatibility layer for cursor_agent_tools.agent.tools.
+Compatibility layer for alien_agent.agent.tools.
 
-This module re-exports tools modules from cursor_agent_tools.tools for backward compatibility.
+This module re-exports tools modules from alien_agent.tools for backward compatibility.
 """
 
 # Import tool modules
-import cursor_agent_tools.tools.file_tools as file_tools
-import cursor_agent_tools.tools.search_tools as search_tools
-import cursor_agent_tools.tools.system_tools as system_tools
-import cursor_agent_tools.tools.register_tools as register_tools
+import alien_agent.tools.file_tools as file_tools
+import alien_agent.tools.search_tools as search_tools
+import alien_agent.tools.system_tools as system_tools
+import alien_agent.tools.register_tools as register_tools
 
 # Re-export all from the tool modules
 __all__ = (
@@ -20,13 +20,13 @@ __all__ = (
 
 # Try to import optional tools that might be available
 try:
-    import cursor_agent_tools.tools.image_tools as image_tools
+    import alien_agent.tools.image_tools as image_tools
     __all__ += image_tools.__all__
 except ImportError:
     pass
 
 try:
-    import cursor_agent_tools.tools.web_tools as web_tools  # type: ignore
+    import alien_agent.tools.web_tools as web_tools  # type: ignore
     __all__ += web_tools.__all__
 except ImportError:
     pass

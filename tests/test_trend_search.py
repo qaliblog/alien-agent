@@ -28,7 +28,7 @@ if parent_dir not in sys.path:
 dotenv.load_dotenv()
 
 # Import agent package components
-from cursor_agent_tools.tools.search_tools import trend_search, get_trending_topics  # noqa: E402
+from alien_agent.tools.search_tools import trend_search, get_trending_topics  # noqa: E402
 
 
 class TestTrendSearch(unittest.TestCase):

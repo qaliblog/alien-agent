@@ -1,12 +1,13 @@
-# Cursor Agent Tools
+# Alien Agent
 
-![License](https://img.shields.io/github/license/civai-technologies/cursor-agent)
+![License](https://img.shields.io/github/license/qaliblog/alien-agent)
 ![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
 ![Anthropic](https://img.shields.io/badge/Anthropic-Claude-blueviolet)
 ![OpenAI](https://img.shields.io/badge/OpenAI-GPT4-green)
 ![Ollama](https://img.shields.io/badge/Ollama-Local%20Models-orange)
+![Gaptea](https://img.shields.io/badge/Gaptea-ChatGPT-red)
 
-A Python-based AI agent that replicates Cursor's coding assistant capabilities, enabling function calling, code generation, and intelligent coding assistance with Claude, OpenAI, and locally hosted Ollama models.
+A Python-based AI agent that replicates Cursor's coding assistant capabilities, enabling function calling, code generation, and intelligent coding assistance with Claude, OpenAI, locally hosted Ollama models, and ChatGPT via Gaptea.
 
 ## 🌟 Features
 
@@ -14,7 +15,7 @@ This AI Agent implementation provides a comprehensive set of capabilities:
 
 ### Core Abilities
 
-- **Model Flexibility**: Works with Claude (Anthropic), OpenAI models, and locally hosted Ollama models
+- **Model Flexibility**: Works with Claude (Anthropic), OpenAI models, locally hosted Ollama models, and ChatGPT via Gaptea
 - **Code Generation**: Generate complete, functional code based on natural language descriptions
 - **Code Editing**: Make precise edits to existing code files
 - **Code Analysis**: Review and analyze code for bugs, improvements, and optimizations
@@ -23,6 +24,7 @@ This AI Agent implementation provides a comprehensive set of capabilities:
 - **Project-Aware Responses**: Consider project context when answering questions
 - **Permission System**: Secure permission handling for file operations and command execution
 - **Local Model Support**: Use open-source models hosted locally with Ollama
+- **ChatGPT Integration**: Access ChatGPT through the Gaptea API for additional model options
 
 ### Tool Functions
 
@@ -122,7 +124,7 @@ OLLAMA_HOST=http://localhost:11434
 
 ```python
 import asyncio
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 async def main():
     # Create a Claude agent instance
@@ -142,7 +144,7 @@ if __name__ == "__main__":
 
 ```python
 import asyncio
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 # Use Claude
 claude_agent = create_agent(model='claude-3-5-sonnet-latest')
@@ -161,7 +163,7 @@ response = await ollama_agent.chat("What's a good way to implement a cache in Py
 
 ```python
 import asyncio
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 async def main():
     # Create an agent with a local Ollama model
@@ -208,7 +210,7 @@ Note that tool calling and multimodal support depend on the capabilities of the 
 
 ```python
 import asyncio
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 async def main():
     # Define a custom system prompt for a coding tutor
@@ -263,7 +265,7 @@ This example creates a specialized coding tutor agent with a custom personality 
 ### Interactive Mode
 
 ```python
-from cursor_agent_tools import run_agent_interactive
+from alien_agent import run_agent_interactive
 import asyncio
 
 async def main():
@@ -342,7 +344,7 @@ This adaptive limit ensures the agent doesn't make too many changes without your
 ### Providing Project Context
 
 ```python
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 agent = create_agent(model='claude-3-5-sonnet-latest')
 
@@ -360,7 +362,7 @@ response = await agent.chat("Fix the bug in the main function", user_info=user_i
 ### Custom Tool Registration
 
 ```python
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 agent = create_agent(model='claude-3-5-sonnet-latest')
 
@@ -455,8 +457,8 @@ cursor-agent/
 When creating an agent, you can customize its behavior:
 
 ```python
-from cursor_agent_tools import create_agent
-from cursor_agent_tools.permissions import PermissionOptions
+from alien_agent import create_agent
+from alien_agent.permissions import PermissionOptions
 
 # Create permission options
 permissions = PermissionOptions(
@@ -490,8 +492,8 @@ The CursorAgent includes a robust permission system for secure handling of syste
 ### Basic Usage
 
 ```python
-from cursor_agent_tools import create_agent
-from cursor_agent_tools.permissions import PermissionOptions
+from alien_agent import create_agent
+from alien_agent.permissions import PermissionOptions
 
 # Create an agent with default permissions (requires confirmation for all operations)
 permissions = PermissionOptions(yolo_mode=False)
@@ -517,7 +519,7 @@ agent = create_agent(
 The permission system can be adapted to different UI environments:
 
 ```python
-from cursor_agent_tools.permissions import PermissionOptions, PermissionRequest, PermissionStatus
+from alien_agent.permissions import PermissionOptions, PermissionRequest, PermissionStatus
 
 # Create a custom permission handler for a GUI application
 def gui_permission_handler(request: PermissionRequest) -> PermissionStatus:
@@ -555,7 +557,7 @@ Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for det
 
 We use flake8 for linting. To ensure consistent style, please make sure your code:
 
-1. Passes the flake8 linting check with `flake8 cursor_agent_tools`
+1. Passes the flake8 linting check with `flake8 alien_agent`
 2. Has no whitespace issues. You can use the included script to fix common whitespace issues:
    ```
    python fix_whitespace_errors.py
@@ -568,7 +570,7 @@ We use flake8 for linting. To ensure consistent style, please make sure your cod
 
 ```python
 # Import the factory function
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 def create_agent(
     model: str,
@@ -595,7 +597,7 @@ def create_agent(
 ```python
 # Import necessary types
 from typing import Dict, List, Callable, Optional
-from cursor_agent_tools import BaseAgent
+from alien_agent import BaseAgent
 
 class BaseAgent:
     async def chat(
@@ -626,7 +628,7 @@ Tools are Python functions registered with the agent. The cursor-agent library s
 #### Basic Tool Registration
 
 ```python
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 agent = create_agent(model='claude-3-5-sonnet-latest')
 
@@ -652,7 +654,7 @@ agent.register_tool(
 #### API Integration Tools
 
 ```python
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 import requests
 
 agent = create_agent(model='claude-3-5-sonnet-latest')
@@ -685,7 +687,7 @@ agent.register_tool(
 #### Data Processing Tools
 
 ```python
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 import pandas as pd
 import json
 
@@ -736,7 +738,7 @@ The agent supports precise editing of files using line numbers:
 
 ```python
 import json
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 async def main():
     agent = create_agent(model='claude-3-5-sonnet-latest')
@@ -772,7 +774,7 @@ For more examples, check out [line_based_edit_example.py](examples/line_based_ed
 ### Providing Project Context
 
 ```python
-from cursor_agent_tools import create_agent
+from alien_agent import create_agent
 
 agent = create_agent(model='claude-3-5-sonnet-latest')
 

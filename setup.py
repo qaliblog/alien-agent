@@ -31,15 +31,15 @@ file_replacement = lambda m: f'[{m.group(1)}]({repo_url}/blob/{branch}/{m.group(
 long_description = re.sub(file_pattern, file_replacement, long_description)
 
 setup(
-    name="cursor-agent-tools",
+    name="alien-agent",
     version="0.1.39",
     author="Nifemi Alpine",
     author_email="hello@civai.co",
-    description="Cursor Agent Tools - A Python-based AI agent that replicates Cursor's coding assistant capabilities",
+    description="Alien Agent - A Python-based AI agent that replicates Cursor's coding assistant capabilities",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/civai-technologies/cursor-agent",
-    packages=find_packages(include=["cursor_agent_tools", "cursor_agent_tools.*"]),
+    url="https://github.com/qaliblog/alien-agent",
+    packages=find_packages(include=["alien_agent", "alien_agent.*", "alien_agent", "alien_agent.*"]),
     classifiers=[
         "Development Status :: 4 - Beta",
         "Programming Language :: Python :: 3",
@@ -64,6 +64,7 @@ setup(
         "httpx>=0.25.0",
         "ollama>=0.4.0",
         "beautifulsoup4>=4.12.0",
+        "selenium>=4.15.0",
     ],
     extras_require={
         "dev": [

@@ -12,9 +12,9 @@ from pathlib import Path
 from unittest.mock import patch, MagicMock
 from typing import Optional, Union
 
-from cursor_agent_tools.claude_agent import ClaudeAgent
-from cursor_agent_tools.openai_agent import OpenAIAgent
-from cursor_agent_tools.permissions import PermissionOptions
+from alien_agent.claude_agent import ClaudeAgent
+from alien_agent.openai_agent import OpenAIAgent
+from alien_agent.permissions import PermissionOptions
 
 
 # Create a simple test image

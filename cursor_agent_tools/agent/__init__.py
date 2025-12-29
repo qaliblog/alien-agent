@@ -1,11 +1,11 @@
 """
-Compatibility layer for cursor_agent_tools.agent.
+Compatibility layer for alien_agent.agent (formerly alien_agent.agent).
 
-This module re-exports all functionality from cursor_agent_tools for backward compatibility.
+This module re-exports all functionality from alien_agent for backward compatibility.
 """
 
-# Re-export main objects from cursor_agent_tools
-from cursor_agent_tools import (
+# Re-export main objects from alien_agent
+from .. import (
     # Core functionality
     BaseAgent,
     create_agent,
@@ -17,14 +17,15 @@ from cursor_agent_tools import (
     ClaudeAgent,
     OpenAIAgent,
     OllamaAgent,
+    GapteaAgent,
 )
 
 # Re-export from specific modules if needed
-from cursor_agent_tools.permissions import (
+from ..permissions import (
     PermissionManager,
     PermissionRequest,
     PermissionStatus,
 )
 
 # Make tools available through the agent module if needed
-from cursor_agent_tools import tools
+from .. import tools
